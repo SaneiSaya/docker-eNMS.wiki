@@ -58,10 +58,10 @@ Run the following command in the directory as your docker-compose.yml file to st
 ```
 docker-compose up -d
 ```
+
 restart traefik docker if needed
 
 Browse to https:// server ip:5000
-```
 
 The default login is admin/admin
 
@@ -78,30 +78,3 @@ This project uses the following open-source packages:
 - [eNMS](https://github.com/afourmy/eNMS): Enterprise Network Management System
 
 We would like to express our gratitude to the developers and maintainers of these projects.
-
-# eNMS Docker Build
-
-eNMS requires Traefik to be installed first. Please install Traefik following the instructions in the Traefik folder.
-
-```
-mkdir /opt/docker/docker-enms/eNMS
-mkdir /opt/docker/vault
-cd /opt/docker/docker-enms/eNMS
-```
-
-```
-sudo nano docker-compose.yml
-```
-*Copy the contents of docker-compose.yml into your file*
-
-**Edit line 20 with the IP of your host**
-
-Create directories
-
-
-```
-docker-compose up -d
-```
-restart traefik docker
-
-Browse to https:// server ip:5000
