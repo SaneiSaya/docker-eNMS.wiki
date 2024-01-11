@@ -8,9 +8,9 @@ These instructions assume you are deploying on a Linux machine and have Docker, 
 
 ## Deployment Steps
 
-### Step 1: Clone the Repository
+### Step 1: Clone the Repository to /opt/docker/docker-enms
 
-You need to clone the repository where you've stored the Dockerfile and docker-compose.yml:
+You need to clone the repository with the Dockerfile and docker-compose.yml:
 
 ```sh
 git clone https://github.com/SaneiSaya/docker-enms
@@ -19,7 +19,7 @@ cd docker-enms
 
 ### Step 2: Edit the .env File
 
-In the root of the project, create a .env file using the example to store your environment variables:
+In the root of the project, there is a .env file using the example to store your environment variables:
 
 ```
 Copy code
@@ -36,8 +36,8 @@ echo "UNSEAL_VAULT_KEY3=<your-unseal-key3>" >> .env
 ```
 Replace <your-enms-password>, <your-unseal-key1>, <your-unseal-key2>, <your-unseal-key3> with your actual values.
 
-### Step 3: Create the Directories for Volumes
-Create the directories that will be used by Docker as volumes, such as /data/docker:
+### Step 3: Validate the Directories for Volumes
+Validate the directories that will be used by Docker as volumes, such as /opt/docker/docker-enms/eNMS:
 
 ```
 Copy code
