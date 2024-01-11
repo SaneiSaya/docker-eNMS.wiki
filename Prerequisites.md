@@ -12,17 +12,21 @@ The Traefik folder should be placed in /opt/docker/traefik. You must create the 
 
 ## Dynamic Folder and Cert Folder for TLS
 
+```
 cd /opt
 mkdir docker
 cd docker
 mkdir traefik
 cd /opt/docker/traefik
+```
 
+```
 mkdir dynamic
 
 cd dynamic
 
 nano certs-traefik.toml
+```
 
 ```
 [[tls.certificates]]
