@@ -1,5 +1,3 @@
-# eNMS Deployment with Docker Compose and Traefik 
-
 This repository includes Docker configurations for running eNMS in a production environment, utilizing Docker Compose for container orchestration and Traefik for reverse proxy and automatic HTTPS.
 
 ## Prerequisites 
