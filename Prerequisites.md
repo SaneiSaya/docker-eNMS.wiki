@@ -64,4 +64,83 @@ cd certs
   
 openssl req -x509 -nodes -days 3365 -newkey rsa:4096 -keyout cert.key -out cert.crt
 
-Use the attached docker-compose.yml to docker-compose up -d the Traefik container. The first time it try to start you will be prompted to create the network. You can copy/paste the command it gives to build out the Trafik network in docker. 
+## Create the docker-compose.yml
+
+```
+cd /opt/docker/traefik
+nano docker-compose.yml
+```
+
+```
+version: '3'
+services:
+
+# Traefik: https://hub.docker.com/_/traefik
+  traefik:
+    image: "traefik:latest"
+    container_name: traefik
+    restart: always
+    command:
+      - "--log.level=DEBUG"
+      - "--api.insecure=true"
+#      - "--api=true"
+      - "--providers.docker=true"
+      - "--providers.docker.watch=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--entrypoints.web.address=:80"
+      - "--entrypoints.http.http.redirections.entrypoint.to=websecure"
+      - "--entrypoints.http.http.redirections.entrypoint.scheme=websecure"
+      - "--entrypoints.enms.address=:5000"
+      - "--entrypoints.https=true"
+      - "--entrypoints.websecure.address=:443"
+    ports:
+      - "80:80"
+      - "8080:8080"
+      - "443:443"
+      - "5000:5000"
+    volumes:
+      - "/opt/docker/traefik/dynamic/certs-traefik.toml:/etc/certs/certs-traefik.toml"
+      - "/opt/docker/traefik/certs:/etc/certs"
+      - "/var/run/docker.sock:/var/run/docker.sock:ro"
+    labels:
+     # - "traefik.http.middlewares.test-redirectregex.redirectregex.regex=^https://localhost/(.*)"
+       # global http -> https redirect
+      - "traefik.http.routers.http-catchall.rule=hostregexp(`{host:.+}`)"
+      - "traefik.http.routers.http-catchall.entrypoints=websecure"
+      - "traefik.http.routers.http-catchall.middlewares=redirect-to-https@docker"
+#      - "traefik.http.routers.librenms.middlewares=librenms.traefik-forward-auth@docker"
+      - "traefik.http.routers.http-catchall.service=api@internal"
+      - "traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=websecure"
+      - "traefik.http.middlewares.redirect-to-https.redirectscheme.permanent=true"
+      - "traefik.http.middlewares.traefik-forward-auth@docker"
+      - "traefik.http.middlewares.traefik-forward-auth.forwardauth.address=http://traefik-forward-auth:4181"
+      - "traefik.http.middlewares.traefik-forward-auth.forwardauth.authResponseHeaders=X-Forwarded-User"
+      - "traefik.http.services.traefik-forward-auth.loadbalancer.server.port=4181"
+    networks:
+      - traefik_proxy
+      - default
+    # Logging options: where to log
+    logging:
+      options:
+        max-size: '12m'
+        max-file: '5'
+      driver: json-file
+
+
+#  whoami:
+#    image: "traefik/whoami"
+#    labels:
+#      - "traefik.enable=true"
+#      - "traefik.http.routers.whoami.rule=Host(`server ip address`)"
+#      - "traefik.http.routers.whoami.entrypoints=websecure"
+#      - "traefik.http.routers.whoami.middlewares=traefik-forward-auth@docker"
+
+networks:
+  traefik_proxy:
+    external:
+      name: traefik_proxy
+  default:
+    driver: bridge
+
+
+Create the docker-compose.yml to docker-compose up -d the Traefik container. The first time it try to start you will be prompted to create the network. You can copy/paste the command it gives to build out the Trafik network in docker. 
