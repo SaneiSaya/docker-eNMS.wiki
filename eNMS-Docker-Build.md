@@ -50,7 +50,7 @@ Populate settings.json and scheduler.json with your preferred configuration valu
 ```
 sudo nano docker-compose.yml
 ```
-*Copy the contents of docker-compose.yml into your file*
+*If your clone is working correctly, the contents of docker-compose.yml should already be in your file*
 
 **Edit line 20 with the IP of your host**
 Run the following command in the directory as your docker-compose.yml file to start your containers:
