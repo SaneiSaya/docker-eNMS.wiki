@@ -16,4 +16,6 @@ This build is a production ready install. You will need to modify some of the fi
 
 ## Prerequisites
 These instructions assume you are deploying on a Linux machine and have Docker and Docker-Compose installed.
+
 ## eNMS Docker Build
+These instructions are for building eNMS and mariadb that are required for your installation.
