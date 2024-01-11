@@ -11,7 +11,7 @@ These instructions assume you are deploying on a Linux machine and have Docker, 
 You need to clone the repository with the Dockerfile and docker-compose.yml:
 
 ```sh
-git clone https://github.com/SaneiSaya/docker-enms
+git clone https://github.com/SaneiSaya/docker-enms /opt/docker/docker-enms
 cd docker-enms
 ```
 
