@@ -143,4 +143,5 @@ networks:
     driver: bridge
 ```
 
-Create the docker-compose.yml to docker-compose up -d the Traefik container. The first time it try to start you will be prompted to create the network. You can copy/paste the command it gives to build out the Trafik network in docker. 
+Create the docker-compose.yml with nano or your favorite editor to docker-compose up -d the Traefik container. The first time it try to start you will be prompted to create the network. You can copy/paste the command it gives to build out the Trafik network in docker. 
+
