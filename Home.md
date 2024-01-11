@@ -8,7 +8,7 @@ Articles marked with `WORK IN PROGRESS` are being worked on.
 
 ## Contents
 * [Announcements](https://github.com/SaneiSaya/docker-eNMS/wiki/Announcements)
-* [Prerequisites]
+* [Prerequisites](https://github.com/SaneiSaya/docker-eNMS/wiki#prerequisites)
 * [eNMS Docker Build]
 
 ## Announcements
