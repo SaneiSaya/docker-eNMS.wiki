@@ -14,5 +14,6 @@ Articles marked with `WORK IN PROGRESS` are being worked on.
 ## Announcements
 This build is a production ready install. You will need to modify some of the files with your server IP address. You can use Traefik as a reverse proxy to add a certificate and safeguard the web front end.
 
-## Prerequisites 
+## Prerequisites
+These instructions assume you are deploying on a Linux machine and have Docker and Docker-Compose installed.
 ## eNMS Docker Build
