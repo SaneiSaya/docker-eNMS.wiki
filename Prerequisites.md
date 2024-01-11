@@ -12,6 +12,10 @@ The Traefik folder should be placed in /opt/docker/traefik. You must create the 
 
 ## Dynamic Folder and Cert Folder for TLS
 
+cd /opt
+mkdir docker
+cd docker
+mkdir traefik
 cd /opt/docker/traefik
 
 mkdir dynamic
@@ -56,4 +60,4 @@ cd certs
   
 openssl req -x509 -nodes -days 3365 -newkey rsa:4096 -keyout cert.key -out cert.crt
 
-Use the attached docker-compose.yml to up the Traefik container. The first time it tris to start you will be prompted to create the network. You can copy/paste the command it gives to build out the Trafik network in docker.
+Use the attached docker-compose.yml to up the Traefik container. The first time it try to start you will be prompted to create the network. You can copy/paste the command it gives to build out the Trafik network in docker.
