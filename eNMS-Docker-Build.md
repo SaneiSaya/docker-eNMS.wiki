@@ -46,12 +46,25 @@ cat /opt/docker/docker-enms/eNMS/files/settings.json
 ```
 Populate settings.json and scheduler.json with your preferred configuration values per the eNMS docs.
 
-### Step 5: Start the Docker Containers
+### Step 5: Add your server ip address and start the Docker Containers
+```
+sudo nano docker-compose.yml
+```
+*Copy the contents of docker-compose.yml into your file*
+
+**Edit line 20 with the IP of your host**
 Run the following command in the directory as your docker-compose.yml file to start your containers:
 
 ```
 docker-compose up -d
 ```
+restart traefik docker if needed
+
+Browse to https:// server ip:5000
+```
+
+The default login is admin/admin
+
 Your custom eNMS application should now be up and running and accessible via your configured domain through Traefik. Please adjust these instructions according to your specific environment and configuration needs.
 
 
