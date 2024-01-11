@@ -22,41 +22,36 @@ cd docker-enms
 In the root of the project, there is a .env file using the example to store your environment variables:
 
 ```
-Copy code
-touch .env
+nano .env
 ```
 Populate the .env file with your environment variables or refer to the examples:
 
 ```
-Copy code
-echo "ENMS_PASSWORD=<your-enms-password>" >> .env
-echo "UNSEAL_VAULT_KEY1=<your-unseal-key1>" >> .env
-echo "UNSEAL_VAULT_KEY2=<your-unseal-key2>" >> .env
-echo "UNSEAL_VAULT_KEY3=<your-unseal-key3>" >> .env
+VAULT_ADDRESS=http://server IP running hashicorp:8200>
+VAULT_TOKEN=<your-vault-key1>
+UNSEAL_VAULT_KEY2=<your-unseal-key2>
+UNSEAL_VAULT_KEY3=<your-unseal-key3>
 ```
-Replace <your-enms-password>, <your-unseal-key1>, <your-unseal-key2>, <your-unseal-key3> with your actual values.
+Replace <your-hashicorp-ip>, <your-token-key1>, <your-unseal-key2>, <your-unseal-key3> with your actual values.
 
 ### Step 3: Validate the Directories for Volumes
 Validate the directories that will be used by Docker as volumes, such as /opt/docker/docker-enms/eNMS:
 
 ```
-Copy code
-mkdir -p /data/docker/eNMS/{files,logs,db}
+cd /opt/docker/docker-enms/eNMS/{files,logs,db}
 ```
-### Step 4: Create settings.json and scheduler.json Files
-Create two files: settings.json and scheduler.json inside the files directory:
+### Step 4: Validate these files exist for settings.json and scheduler.json Files
+Validate two files: settings.json and scheduler.json inside the files directory:
 
 ```
-Copy code
-touch /data/docker/eNMS/files/settings.json
+cat /opt/docker/docker-enms/eNMS/files/settings.json
 ```
-Populate settings.json and scheduler.json with your preferred configuration values.
+Populate settings.json and scheduler.json with your preferred configuration values per the eNMS docs.
 
 ### Step 5: Start the Docker Containers
-Run the following command in the same directory as your docker-compose.yml file to start your containers:
+Run the following command in the directory as your docker-compose.yml file to start your containers:
 
 ```
-Copy code
 docker-compose up -d
 ```
 Your custom eNMS application should now be up and running and accessible via your configured domain through Traefik. Please adjust these instructions according to your specific environment and configuration needs.
