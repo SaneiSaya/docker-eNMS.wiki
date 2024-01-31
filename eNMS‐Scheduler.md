@@ -115,4 +115,6 @@ networks:
 ```
 docker-compose up -d
 ``` 
+
+You should now be able to go to the Scheduling tab under Automation on your eNMS server and see the "Not Scheduled" message instead of "Scheduler Unreachable" in the table.
   
