@@ -1,4 +1,4 @@
-This repository includes Docker configurations for running eNMS-Scheduler in a production environment, utilizing Docker Compose for container orchestration and Traefik for reverse proxy and automatic HTTPS.
+This repository includes Docker configurations for running eNMS-Scheduler in a production environment, utilizing Docker Compose for container orchestration and Traefik for reverse proxy and automatic HTTPS. You can run this on a separate server or the same server where your docker-enms server is running.
 
 ## Prerequisites 
 
