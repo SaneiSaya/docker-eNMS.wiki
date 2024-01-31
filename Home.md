@@ -10,6 +10,7 @@ Articles marked with `WORK IN PROGRESS` are being worked on.
 * [Announcements](https://github.com/SaneiSaya/docker-eNMS/wiki/Announcements)
 * [Prerequisites](https://github.com/SaneiSaya/docker-eNMS/wiki/Prerequisites)*
 * [eNMS Docker Build](https://github.com/SaneiSaya/docker-eNMS/wiki/eNMS-Docker-Build)*
+* [eNMS Docker Build for eNMS-Scheduler](https://github.com/SaneiSaya/docker-eNMS/wiki/eNMS%E2%80%90Scheduler)*
 
 ## Announcements
 This build is a production ready install. You will need to modify some of the files with your server IP address. You can use Traefik as a reverse proxy to add a certificate and safeguard the web front end.
