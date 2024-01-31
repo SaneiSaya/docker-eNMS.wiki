@@ -1,1 +1,1 @@
-This build is a production ready install. You will need to modify some of the files with your server IP address. You can use Traefik as a reverse proxy to add a certificate and safeguard the web front end. 
+This build is a production ready install. You will need to modify some of the files with your server IP address. You can use Traefik as a reverse proxy to add a certificate and safeguard the web front end. If you would like the scheduler to work, please install that after you have eNMS running.
