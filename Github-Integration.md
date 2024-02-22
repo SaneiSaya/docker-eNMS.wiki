@@ -29,7 +29,9 @@ Make your new script executable
 chmod +x docker-entrypoint.sh
 ```
 
-# Set the script to be the entrypoint
+## Set the script to be the entrypoint
+Set the entrypoint in your Dockerfile. For example, using nano to edit /opt/docker/docker-enms/eNMS/Dockerfile. Add the following line above the gunicorn statement:
+
 ```
 ENTRYPOINT ["/eNMS/docker-entrypoint.sh"]
 ```
