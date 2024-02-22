@@ -1,0 +1,74 @@
+# Github Integration
+
+This document includes instructions to setup Github Integration for your eNMS Docker, including handling GitHub API token configuration, Git user configuration within the container, and building/tagging images using Docker Compose.
+
+Docker Setup Documentation for eNMS with GitHub Integration
+This document outlines the process for setting up a Docker environment for eNMS with GitHub integration. It includes steps for configuring GitHub API tokens, setting up Git user identity within Docker containers, and using Docker Compose for building images.
+
+## Prerequisites
+Docker installed on your machine.
+Docker Compose installed on your machine.
+Access to a GitHub API token for private repository operations (if required).
+Basic understanding of Docker and Docker Compose.
+
+Step 1: Preparing the Docker Environment
+
+Create a docker-entrypoint.sh script to configure Git with environment variables and start the main process.
+
+
+```
+#!/bin/bash
+git config --global user.name "${GIT_USER_NAME}"
+git config --global user.email "${GIT_USER_EMAIL}"
+exec "$@"
+```
+Make your new script executable 
+
+```
+chmod +x docker-entrypoint.sh
+```
+
+# Set the script to be the entrypoint
+```
+ENTRYPOINT ["/eNMS/docker-entrypoint.sh"]
+```
+
+Step 2: Edit Docker Compose
+Set up your docker-compose.yml to build the Docker image and define service configurations.
+
+```
+yaml
+Copy code
+version: '3.8'
+services:
+  enms:
+    build: .
+    image: your_image_name:your_tag
+    environment:
+      - GITHUB_API_TOKEN=${GITHUB_API_TOKEN}
+      - GIT_USER_NAME=${GIT_USER_NAME}
+      - GIT_USER_EMAIL=${GIT_USER_EMAIL}
+```
+
+Step 3:
+Create an .env file in the same directory as your docker-compose.yml to store sensitive environment variables.
+
+Add the following lines to your .env file
+```
+GITHUB_API_TOKEN=your_github_api_token_here
+GIT_USER_NAME=Your Name
+GIT_USER_EMAIL=you@example.com
+```
+
+Step 4: Building and Running the Container
+To build and run your Docker image using Docker Compose, run:
+
+```
+docker-compose up --build -d
+```
+
+Step 4: Verification
+Ensure that your container is running correctly and verify the GitHub integration and Git configurations within your Docker container.
+
+Conclusion
+This document provides a comprehensive guide for setting up eNMS in a Docker environment with GitHub integration. It covers the creation of the Dockerfile, configuring Docker Compose, and ensuring secure handling of sensitive information through environment variables.
