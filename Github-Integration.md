@@ -71,5 +71,3 @@ docker-compose up --build -d
 Step 4: Verification
 Ensure that your container is running correctly and verify the GitHub integration and Git configurations within your Docker container.
 
-Conclusion
-This document provides a comprehensive guide for setting up eNMS in a Docker environment with GitHub integration. It covers the creation of the Dockerfile, configuring Docker Compose, and ensuring secure handling of sensitive information through environment variables.
