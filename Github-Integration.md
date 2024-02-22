@@ -37,11 +37,9 @@ ENTRYPOINT ["/eNMS/docker-entrypoint.sh"]
 ```
 
 Step 2: Edit Docker Compose
-Set up your docker-compose.yml to build the Docker image and define service configurations.
+Edit your docker-compose.yml at /opt/docker/docker-enms/eNMS/docker-compose.yml to build the Docker image and define service configurations. Add the environment options to your file using the example below:
 
 ```
-yaml
-Copy code
 version: '3.8'
 services:
   enms:
