@@ -36,7 +36,7 @@ Set the entrypoint in your Dockerfile. For example, using nano to edit /opt/dock
 ENTRYPOINT ["/eNMS/docker-entrypoint.sh"]
 ```
 
-Step 2: Edit Docker Compose
+Step 2: Edit docker-compose.yml
 Edit your docker-compose.yml at /opt/docker/docker-enms/eNMS/docker-compose.yml to build the Docker image and define service configurations. Add the environment options to your file using the example below:
 
 ```
