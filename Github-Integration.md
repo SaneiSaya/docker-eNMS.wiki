@@ -15,7 +15,8 @@ Step 1: Preparing the Docker Environment
 
 Create a docker-entrypoint.sh script to configure Git with environment variables and start the main process.
 
-
+Using nano, for example, go to /opt/docker/docker-enms/eNMS and nano docker-entrypoint.sh to create the file. Use the following code to create your script.
+ 
 ```
 #!/bin/bash
 git config --global user.name "${GIT_USER_NAME}"
