@@ -61,7 +61,12 @@ GIT_USER_NAME=Your Name
 GIT_USER_EMAIL=you@example.com
 ```
 
-Step 4: Building and Running the Container
+Step 4: Modify settings.json to reflect your Github repository 
+To modify the eNMS application to use your Github repository, cd /opt/docker/docker-enms/eNMS/setup and edit settings.json. Under the app heading at the top of the file, replace the entry with your repo using the example as a guide.
+
+    "git_repository": "https://redacted@github.com/you/your repository.git",
+
+Step 5: Building and Running the Container
 To build and run your Docker image using Docker Compose, run:
 
 ```
