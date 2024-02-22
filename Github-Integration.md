@@ -52,7 +52,7 @@ services:
 ```
 
 Step 3:
-Create an .env file in the same directory as your docker-compose.yml to store sensitive environment variables.
+Edit the .env file in the same directory as your docker-compose.yml to store sensitive environment variables. It should be in /opt/docker/docker-enms/eNMS/.env if you have followed this build guide.
 
 Add the following lines to your .env file
 ```
