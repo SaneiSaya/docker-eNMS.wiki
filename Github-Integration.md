@@ -71,8 +71,8 @@ You need to initialize git and you must run these commands in /opt/docker/docker
 
 ```
 cd /opt/docker/docker-enms/network_data
-git branch
 git init
+git branch
 git checkout master
 git log
 ```
