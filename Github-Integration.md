@@ -1,5 +1,3 @@
-# Github Integration
-
 This document includes instructions to setup Github Integration for your eNMS Docker, including handling GitHub API token configuration, Git user configuration within the container, and building/tagging images using Docker Compose.
 
 Docker Setup Documentation for eNMS with GitHub Integration
@@ -67,11 +65,12 @@ To modify the eNMS application to use your Github repository, cd /opt/docker/doc
     "git_repository": "https://token@github.com/you/your repository.git",
 
 ### Step 5: Git Initialize your local folder, which is the network_data folder in /opt/docker/docker-enms/eNMS
-You need to initialize git and you must run these commands in /opt/docker/docker-enms/eNMS/network_data
+You need to initialize git and add your remote repo, and you must run these commands in /opt/docker/docker-enms/eNMS/network_data
 
 ```
 cd /opt/docker/docker-enms/network_data
 git init
+git remote add origin <repo url>
 git branch
 git checkout master
 git log
