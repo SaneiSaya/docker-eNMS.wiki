@@ -42,7 +42,7 @@ cd /opt/docker/docker-enms/eNMS/{files,logs,db}
 Validate two files: settings.json and scheduler.json inside the files directory:
 
 ```
-cat /opt/docker/docker-enms/eNMS/files/settings.json
+cat /opt/docker/docker-enms/eNMS/setup/settings.json
 ```
 Populate settings.json and scheduler.json with your preferred configuration values per the eNMS docs.
 
