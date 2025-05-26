@@ -84,13 +84,8 @@ services:
       - /opt/docker/docker-enms/eNMS-Scheduler/eNMS:/eNMS
       - /opt/docker/docker-enms/eNMS-Scheduler/eNMS/scheduler:/scheduler
       - ./logs:/home/centos/enms/logs
-#    labels:
-#      - "traefik.enable=true"
-#      - "traefik.http.routers.enms-scheduler.rule=Host(`your_server`)"
-#      - "traefik.http.routers.enms-scheduler.entrypoints=enms-scheduler"
-#      - "traefik.http.services.enms-scheduler.loadbalancer.server.port=8000"
     networks:
-      - traefik_proxy
+      - nginx_proxy
     depends_on:
       - mysqld
 
@@ -106,7 +101,7 @@ services:
 
 
 networks:
-  traefik_proxy:
+  nginx_proxy:
     external: true
 ```
 
