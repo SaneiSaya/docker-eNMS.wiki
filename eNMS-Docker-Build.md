@@ -59,13 +59,13 @@ Run the following command in the directory as your docker-compose.yml file to st
 docker-compose up -d
 ```
 
-restart traefik docker if needed
+restart nginx docker if needed
 
 Browse to https:// server ip:5000
 
 The default login is admin/admin
 
-Your custom eNMS application should now be up and running and accessible via your configured domain through Traefik. Please adjust these instructions according to your specific environment and configuration needs.
+Your custom eNMS application should now be up and running and accessible via your configured domain through nginx. Please adjust these instructions according to your specific environment and configuration needs.
 
 
 
