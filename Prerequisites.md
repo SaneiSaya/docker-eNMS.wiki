@@ -1,3 +1,5 @@
+##DEPRICATED, PLEASE USE NGINX - We will keep these instructions here so that if you choose Traefik you can use this guide but we no longer support it as it slows down some functions
+
 You will need to install Traefik and Hashicorp vault before installing eNMS. You can follow the vendor recommendations for both and use version 1 in Hashicorp. You will need the keys to the vault so that you can place them in the file for eNMS to unseal it.
 
 Hashicorp Vault [https://hub.docker.com/r/hashicorp/vault](https://hub.docker.com/r/hashicorp/vault) 
