@@ -73,8 +73,8 @@ server {
     gzip_min_length 1000;
     gunzip on;
 
-    ssl_certificate /etc/nginx/ssl/bpmibmcloud.crt;
-    ssl_certificate_key /etc/nginx/ssl/bpmibmcloud.crt.key;
+    ssl_certificate /etc/nginx/ssl/yourcert.crt;
+    ssl_certificate_key /etc/nginx/ssl/yourcert.key;
 
     # Enforce TLS 1.2 and TLS 1.3 only
     ssl_protocols TLSv1.2 TLSv1.3;
