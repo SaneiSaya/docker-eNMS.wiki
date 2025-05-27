@@ -37,6 +37,24 @@ Create Docker file to run without certificates to get started
 nano /opt/docker/nginx/docker-compose.yaml
 
 ```
+version: '3.8'
+services:
+  nginx:
+    image: nginx:latest
+    restart: always
+    ports:
+      - "80:80" # Expose Nginx on port 80 of the host
+#      - "443:443" # Expose Nginx on port 443 of the host
+      - "8000:8000" #eNMS-Scheduler
+    volumes:
+      - ./custom-nginx.conf:/etc/nginx/conf.d/default.conf
+      - /opt/docker/nginx/ssl:/etc/nginx/ssl
+    networks:
+      - nginx_proxy
+
+networks:
+  nginx_proxy:  # Make sure this name matches the network name in the services section
+    external: true
 ``` 
 
 ## Traefik Setup
