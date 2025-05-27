@@ -58,14 +58,14 @@ networks:
 ``` 
 Now add your custom configuration 
 
-sudo nano /opt/docker/nginx/cusomter-nginx.conf
+sudo nano /opt/docker/nginx/custom-nginx.conf
 
 ```
 server {
     listen 80;
 ###    listen 443 ssl;
     client_max_body_size 50M;
-    server_name bpm.ibmcloud.com;
+    server_name servername.com; ###doesn't need to resolve if you want to use the ip address
 
     gzip on;
     gzip_types text/plain text/css application/json application/javascript;
