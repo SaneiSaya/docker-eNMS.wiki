@@ -124,6 +124,13 @@ server {
 }
 ```
 
+Check the build
+
+```
+docker compose up -d
+```
+
+
 ## Traefik Setup
 
 The Traefik folder should be placed in /opt/docker/traefik. You must create the following directories before you up the container for TLS to work properly.
