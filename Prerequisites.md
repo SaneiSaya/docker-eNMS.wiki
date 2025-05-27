@@ -32,6 +32,11 @@ Create the docker network
 docker network ls | grep nginx_proxy || docker network create nginx_proxy
 ```
 
+Create Docker file to run without certificates to get started
+
+nano /opt/docker/nginx/docker-compose.yaml
+
+```
 
 ## Traefik Setup
 
@@ -40,6 +45,8 @@ The Traefik folder should be placed in /opt/docker/traefik. You must create the 
 ## Dynamic Folder and Cert Folder for TLS
 
 ```
+
+
 cd /opt
 mkdir docker
 cd docker
