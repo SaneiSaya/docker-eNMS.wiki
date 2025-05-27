@@ -13,8 +13,25 @@ The Nginx folder should be placed in /opt/docker/nginx. You must create the foll
 ```
 sudo mkdir -p /opt/docker/nginx/ssl
 cd /opt/docker/nginx
+```
+
+Place the files like this
 
 ```
+/opt/docker/nginx
+   |--docker-compose.yml
+   |--custom-nginx.conf
+   |ssl/
+      |--youcert.crt
+      |--youcert.key
+```
+
+Create the docker network
+
+```
+docker network ls | grep nginx_proxy || docker network create nginx_proxy
+```
+
 
 ## Traefik Setup
 
