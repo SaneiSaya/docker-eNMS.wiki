@@ -6,7 +6,18 @@ Hashicorp Vault [https://hub.docker.com/r/hashicorp/vault](https://hub.docker.co
 
 Here are the custom instructions for Traefik with port 5000 exposed for eNMS. 
 
-# Traefik Version 2
+## NGINX Setup
+
+The Nginx folder should be placed in /opt/docker/nginx. You must create the following directories before you up the container for TLS to work properly.
+
+```
+cd /opt
+mkdir docker
+cd docker
+mkdir nginx
+cd /opt/docker/nginx
+
+```
 
 ## Traefik Setup
 
