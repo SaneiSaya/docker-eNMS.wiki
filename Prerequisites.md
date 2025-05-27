@@ -56,6 +56,73 @@ networks:
   nginx_proxy:  # Make sure this name matches the network name in the services section
     external: true
 ``` 
+Now add your custom configuration 
+
+sudo nano /opt/docker/nginx/cusomter-nginx.conf
+
+```
+server {
+    listen 80;
+###    listen 443 ssl;
+    client_max_body_size 50M;
+    server_name bpm.ibmcloud.com;
+
+    gzip on;
+    gzip_types text/plain text/css application/json application/javascript;
+    gzip_proxied no-cache no-store private expired auth;
+    gzip_min_length 1000;
+    gunzip on;
+
+    ssl_certificate /etc/nginx/ssl/bpmibmcloud.crt;
+    ssl_certificate_key /etc/nginx/ssl/bpmibmcloud.crt.key;
+
+    # Enforce TLS 1.2 and TLS 1.3 only
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    location / {
+        proxy_pass http://enms:5000/;
+        proxy_buffering off;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+
+    location ~ ^/terminal(.*)$ {
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header Host $host;
+        rewrite ^/terminal(.*)/?$ / break;
+        rewrite ^/terminal(.*)/(.*)$ /$2 break;
+        proxy_pass http://enms:5000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+    }
+}
+
+# New server block for enms-scheduler
+server {
+    listen 8000;
+    client_max_body_size 50M;
+
+    gzip on;
+    gzip_types text/plain text/css application/json application/javascript;
+    gzip_proxied no-cache no-store private expired auth;
+    gzip_min_length 1000;
+    gunzip on;
+
+    location / {
+        proxy_pass http://enms-scheduler:8000/;
+        proxy_buffering off;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+    }
+}
+```
 
 ## Traefik Setup
 
