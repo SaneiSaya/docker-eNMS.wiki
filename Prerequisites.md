@@ -126,10 +126,10 @@ server {
 
 Check the build
 
-```
-docker compose up -d
-```
+Proceed to eNMS docker build
 
+
+DEPRICATED TRAEFIK BUILD - Not required
 
 ## Traefik Setup
 
