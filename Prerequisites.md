@@ -22,8 +22,8 @@ Place the files like this
    |--docker-compose.yml
    |--custom-nginx.conf
    |ssl/
-      |--youcert.crt
-      |--youcert.key
+      |--yourcert.crt
+      |--yourcert.key
 ```
 
 Create the docker network
