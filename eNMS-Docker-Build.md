@@ -44,16 +44,13 @@ Validate two files: settings.json and scheduler.json inside the files directory:
 ```
 cat /opt/docker/docker-enms/eNMS/setup/settings.json
 ```
-Populate settings.json and scheduler.json with your preferred configuration values per the eNMS docs.
+Populate settings.json and scheduler.json with your preferred configuration values per the eNMS docs for specialized authentication settings you may have. This is not required.
 
-### Step 5: Add your server ip address and start the Docker Containers
+### Step 5: Start the Docker Containers
 ```
 sudo nano docker-compose.yml
 ```
-*If your clone is working correctly, the contents of docker-compose.yml should already be in your file*
-
-**Edit line 20 with the IP of your host**
-Run the following command in the directory as your docker-compose.yml file to start your containers:
+*Ensure nginx container is running
 
 ```
 docker-compose up -d
