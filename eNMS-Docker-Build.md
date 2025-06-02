@@ -15,7 +15,7 @@ git clone https://github.com/SaneiSaya/docker-enms /opt/docker/docker-enms/eNMS
 cd docker-enms
 ```
 
-### Step 2: Edit the .env File
+### If you are using vault do Step 2: Edit the .env File
 
 In the root of the project, there is a .env file using the example to store your environment variables:
 
@@ -35,9 +35,9 @@ Replace <your-hashicorp-ip>, <your-token-key1>, <your-unseal-key2>, <your-unseal
 ### Step 3: Validate the Directories for Volumes
 Validate the directories that will be used by Docker as volumes, such as /opt/docker/docker-enms/eNMS:
 
-```
+Look in this directory to ensure your clone command worked
 cd /opt/docker/docker-enms/eNMS/{files,logs,db}
-```
+
 ### Step 4: Validate these files exist for settings.json and scheduler.json Files
 Validate two files: settings.json and scheduler.json inside the files directory:
 
