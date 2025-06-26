@@ -1,8 +1,9 @@
-This repository includes Docker configurations for running eNMS-Scheduler in a production environment, utilizing Docker Compose for container orchestration and Traefik for reverse proxy and automatic HTTPS. You can run this on a separate server or the same server where your docker-enms server is running.
+This repository includes Docker configurations for running eNMS-Scheduler in a production environment, utilizing Docker Compose for container orchestration and Nginx for reverse proxy and automatic HTTPS. You can run this on a separate server or the same server where your docker-enms server is running.
 
 ## Prerequisites 
 
-These instructions assume you are deploying on a Linux machine and have eNMS already installed.
+If you are running version 4.6.3 and above, eNMS-Scheduler is now included in the main image and is automatically deployed
+These instructions assume you are wanting to deploy on a Linux machine that doesn't eNMS already installed and you want a standalone scheduler.
 
 ## Deployment Steps
 
