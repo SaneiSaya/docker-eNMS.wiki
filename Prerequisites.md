@@ -81,7 +81,7 @@ hosts, consult your organization's trust, backup and scan requirements.
 
 
 
-The old Traefik installation, manual unseal-key configuration, and public scheduler-port examples are historical and not current supported setup instructions.
+A reverse proxy is optional and is not bundled with the standard deployment. NGINX is the example validated in a test deployment; Traefik or another suitable reverse proxy can be configured separately. The old Traefik recipe is historical, not a statement that Traefik cannot be used. The modern Traefik configuration has not been validated for this release. The legacy manual unseal-key configuration and public scheduler-port examples are not current setup instructions.
 
 
 ---
