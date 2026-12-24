@@ -81,7 +81,7 @@ hosts, consult your organization's trust, backup and scan requirements.
 
 
 
-A reverse proxy is optional and is not bundled with the standard deployment. NGINX is the example validated in a test deployment; Traefik or another suitable reverse proxy can be configured separately. The old Traefik recipe is historical, not a statement that Traefik cannot be used. The modern Traefik configuration has not been validated for this release. The legacy manual unseal-key configuration and public scheduler-port examples are not current setup instructions.
+**NGINX is the recommended reverse proxy for eNMS 4.6.5**, based on validation in a test deployment. For remote access, use a TLS-terminating proxy; for local-only use, a separate proxy is optional. Neither NGINX nor Traefik is bundled with the standard deployment. Operators may configure Traefik or another suitable proxy separately, but modern Traefik configuration has not been validated for this release. The old Traefik recipe, manual unseal-key configuration, and public scheduler-port examples are historical and are not current setup instructions.
 
 
 ---
