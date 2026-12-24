@@ -1,100 +1,37 @@
-This document includes instructions to setup Github Integration for your eNMS Docker, including handling GitHub API token configuration, Git user configuration within the container, and building/tagging images using Docker Compose.
+# Optional GitHub integration
 
-Docker Setup Documentation for eNMS with GitHub Integration
-This document outlines the process for setting up a Docker environment for eNMS with GitHub integration. It includes steps for configuring GitHub API tokens, setting up Git user identity within Docker containers, and using Docker Compose for building images.
+eNMS can read configuration history from a Git repository. This is separate from pulling the public eNMS container images or building the application source; no GitHub account or token is required for fresh registry installation.
 
-## Prerequisites
-Docker installed on your machine.
-Docker Compose installed on your machine.
-Access to a GitHub API token for private repository operations (if required).
-Basic understanding of Docker and Docker Compose.
+The Compose application receives these optional variables from the protected `.env`:
 
-### Step 1: Preparing the Docker Environment
+| Setting | Purpose |
+| --- | --- |
+| `ENMS_GIT_REPOSITORY` | Configuration-history repository URL, without credentials |
+| `GITHUB_API_TOKEN` | Optional GitHub API credential; leave unset unless your integration requires it |
+| `GIT_USER_NAME` and `GIT_USER_EMAIL` | Optional Git identity variables |
 
-Create a docker-entrypoint.sh script to configure Git with environment variables and start the main process.
+For a new test deployment, edit the protected project's `.env` with a repository URL suitable for your application's configuration data. Example (replace with an authorized test repository):
 
-Using nano, for example, go to /opt/docker/docker-enms/eNMS and nano docker-entrypoint.sh to create the file. Use the following code to create your script.
- 
-```
-#!/bin/bash
-git config --global user.name "${GIT_USER_NAME}"
-git config --global user.email "${GIT_USER_EMAIL}"
-exec "$@"
-```
-Make your new script executable 
-
-```
-chmod +x docker-entrypoint.sh
+```dotenv
+ENMS_GIT_REPOSITORY=https://github.com/example-org/example-network-config.git
 ```
 
-## Set the script to be the entrypoint
-Set the entrypoint in your Dockerfile. For example, using nano to edit /opt/docker/docker-enms/eNMS/Dockerfile. Add the following line above the gunicorn statement:
+The Docker-managed configuration uses this value for the app's Git repository. eNMS stores its local repository under `/eNMS/network_data`, backed by the `app-network-data` named volume. Its Git-content update pulls an existing checkout or clones the configured repository, then updates configuration data from Git.
 
-```
-ENTRYPOINT ["/eNMS/docker-entrypoint.sh"]
-```
+**Do not** use credentials embedded in the remote URL, hardcoded tokens in settings JSON, a global entrypoint script, or tokens in Dockerfiles or public examples. A GitHub API token environment variable is not a guarantee that Git remote authentication is configured. For private repositories, configure and test an approved, least-privilege authentication mechanism separately; use read-only access where reading history is sufficient. Keep configuration repositories private when they contain sensitive network data and avoid broad permissions. Do not change a preexisting checkout's remote or replace the network-data volume without a verified backup and migration plan.
 
-### Step 2: Edit docker-compose.yml
-Edit your docker-compose.yml at /opt/docker/docker-enms/eNMS/docker-compose.yml to build the Docker image and define service configurations. Add the environment options to your file using the example below:
+After a configuration change, recreate only the application service using the same Compose files and project name. For the default registry installation:
 
-```
-version: '3.8'
-services:
-  enms:
-    build: .
-    image: your_image_name:your_tag
-    environment:
-      - GITHUB_API_TOKEN=${GITHUB_API_TOKEN}
-      - GIT_USER_NAME=${GIT_USER_NAME}
-      - GIT_USER_EMAIL=${GIT_USER_EMAIL}
+```bash
+docker compose -f docker-compose.yml -f deploy/compose.sqlite.yml -f deploy/compose.registry.yml up -d --no-deps --no-build --wait enms
 ```
 
-### Step 3:
-Edit the .env file in the same directory as your docker-compose.yml to store sensitive environment variables. It should be in /opt/docker/docker-enms/eNMS/.env if you have followed this build guide.
+For MariaDB omit the SQLite overlay. For source builds use their applicable overlays. Do not rebuild a registry image or change the digest references to configure Git access.
 
-Add the following lines to your .env file
-```
-GITHUB_API_TOKEN=your_github_api_token_here
-GIT_USER_NAME=Your Name
-GIT_USER_EMAIL=you@example.com
-```
+Test the Git-content update against an approved test repository with synthetic device configuration data. Confirm actual clone or pull success and expected history; a successful container health check or a generic status line alone does not establish that Git authentication or the update worked. Do not treat this page as a validated private-repository integration recipe.
 
-### Step 4: Modify settings.json to reflect your Github repository 
-To modify the eNMS application to use your Github repository, cd /opt/docker/docker-enms/eNMS/setup and edit settings.json. Under the app heading at the top of the file, replace the entry with your repo using the example as a guide.
+For source contribution and release packaging, use the [project repository](https://github.com/SaneiSaya/docker-eNMS), a topic branch and a pull request. Keep Git author identity and authentication separate from eNMS deployment configuration.
 
-    "git_repository": "https://token@github.com/you/your repository.git",
 
-### Step 5: Git Initialize your local folder, which is the network_data folder in /opt/docker/docker-enms/eNMS
-You need to initialize git and add your remote repo, and you must run these commands in /opt/docker/docker-enms/eNMS/network_data
-
-```
-cd /opt/docker/docker-enms/network_data
-git init
-git remote add origin <repo url>
-git branch
-git checkout master
-git log
-```
-
-Create your initial commit:
-
-```
-git add .
-git commit -m "Initial commit"
-```
-
-Create your first push
-```
-git push -u origin master
-```
-
-Step 6: Building and Running the Container
-To build and run your Docker image using Docker Compose, run:
-
-```
-docker-compose up --build -d
-```
-
-Step 7: Verification
-Ensure that your container is running correctly and verify the GitHub integration and Git configurations within your Docker container.
-
+---
+[Wiki home](https://github.com/SaneiSaya/docker-eNMS/wiki) · [Release 4.6.5](https://github.com/SaneiSaya/docker-eNMS/releases/tag/v4.6.5-r1) · [Complete deployment guide](https://github.com/SaneiSaya/docker-eNMS/blob/public/docs/docker-deployment.md)
